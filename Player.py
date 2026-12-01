@@ -5,6 +5,9 @@ class Player:
     """
 
     def __init__(self, name):
+        """
+        Initialises a player with a name and health value
+        """
         self.__name = name
         self.__health = 100
 
