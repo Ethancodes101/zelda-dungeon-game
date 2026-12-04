@@ -29,7 +29,24 @@ class Game:
         """
         Checks to see if the game is finished
         """
-        if (self.__current_room_index + 1) == len(self.__rooms):
+        if (self.__current_room_index) == len(self.__rooms):
             return True
         else:
             return False
+
+    def start(self):
+        """
+        Runs the game until the player dies or the dungeon is completed
+        """
+        while not(self.__player.is_dead()) and not(self.is_finished()):
+            room = self.get_current_room()
+            print(f"Entering {room.get_name()}")
+            room_damage = room.get_enemy_damage()
+            print(f"Room damage: {room_damage}")
+            self.__player.take_damage(room_damage)
+            print(f"Health remaining: {self.__player.get_health()}\n")
+            self.move_to_next_room()
+        if self.__player.is_dead():
+            print("Game Over!")
+        else:
+            print("Victory!")
